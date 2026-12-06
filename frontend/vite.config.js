@@ -16,13 +16,12 @@ function serviceWorkerPrecache() {
   }
 }
 
-// base './' + outDir '../docs': GitHub Pages serves the app from
-// https://<user>.github.io/<repo>/ at any subpath.
+// GitHub Pages builds to ../docs; Vercel keeps its output inside frontend.
 export default defineConfig({
   plugins: [react(), serviceWorkerPrecache()],
   base: './',
   build: {
-    outDir: '../docs',
+    outDir: process.env.VERCEL === '1' ? 'dist' : '../docs',
     emptyOutDir: true,
   },
 })

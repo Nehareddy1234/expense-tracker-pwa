@@ -15,6 +15,7 @@ for local/desktop use and is what the pytest suite exercises.
 Published at <https://nehareddy1234.github.io/expense-tracker-pwa/> via GitHub
 Actions. Each push to `main` runs the frontend tests, builds the static site,
 and deploys the build artifact. Generated `docs/` output is not committed.
+For Vercel, choose the `frontend` project; Vercel builds to `frontend/dist/`.
 
 **Your data lives in that browser only.** Clearing site data or switching
 device/browser loses it — use *Data → Download JSON backup* regularly and
