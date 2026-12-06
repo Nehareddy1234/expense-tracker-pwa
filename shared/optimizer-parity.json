@@ -1,0 +1,25 @@
+[
+  {
+    "name": "equal-pain tie",
+    "deficit_paise": 2500,
+    "donors": [
+      { "id": 4, "balance_paise": 2000, "flexibility_pct": 100, "pain": 2 },
+      { "id": 2, "balance_paise": 2000, "flexibility_pct": 100, "pain": 2 },
+      { "id": 1, "balance_paise": 2000, "flexibility_pct": 100, "pain": 2 }
+    ],
+    "moves": [[1, 2000], [2, 500]],
+    "total_pain": 5000,
+    "pain_score": "2.00"
+  },
+  {
+    "name": "fractional flexibility capacity",
+    "deficit_paise": 500,
+    "donors": [
+      { "id": 1, "balance_paise": 1001, "flexibility_pct": 33, "pain": 3 },
+      { "id": 2, "balance_paise": 997, "flexibility_pct": 33, "pain": 4 }
+    ],
+    "moves": [[1, 330], [2, 170]],
+    "total_pain": 1670,
+    "pain_score": "3.34"
+  }
+]

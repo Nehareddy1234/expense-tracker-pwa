@@ -1,0 +1,9 @@
+Whisper tiny ONNX files
+
+Source repository: https://huggingface.co/onnx-community/whisper-tiny
+Pinned revision: ff41770
+Base model: OpenAI Whisper tiny (multilingual)
+Upstream Whisper repository and model weights are released under the MIT License:
+https://github.com/openai/whisper/blob/main/LICENSE
+
+The ONNX files are converted and quantized assets from the source repository above.
