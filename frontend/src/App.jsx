@@ -12,7 +12,7 @@ const NAV_ITEMS = [
   { id: 'budget', label: 'Budget', path: <path d="M12 3v9h9a9 9 0 1 1-9-9z" /> },
   { id: 'categories', label: 'Envelopes', path: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="m3 8 9 6 9-6" /></> },
   { id: 'income', label: 'Income', path: <><path d="M12 4v14" /><path d="m6 12 6 6 6-6" /></> },
-  { id: 'data', label: 'Data', path: <><ellipse cx="12" cy="6" rx="7" ry="3" /><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3" /></> },
+  { id: 'data', label: 'Backup', path: <><path d="M12 3v11m-4-4 4 4 4-4M5 18v3h14v-3" /></> },
 ]
 
 export default function App() {
