@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { api, fmt, paiseToText, toPaise, today } from '../api.js'
 import { handleDialogKey } from './dialogKeys.js'
+import { filterExpenses } from './expenseHistory.js'
 
 export function PlanModal({ proposal, expense, active, run, close }) {
   const deficit = proposal.deficit_paise
@@ -145,6 +146,24 @@ export default function Expenses({ active, budget, run, onVoice, onCreateEnvelop
   const [busy, setBusy] = useState(false)
   const [formError, setFormError] = useState('')
   const [chooseDate, setChooseDate] = useState(false)
+  const [expenses, setExpenses] = useState([])
+  const [historyLoading, setHistoryLoading] = useState(true)
+  const [historyError, setHistoryError] = useState('')
+  const [historyQuery, setHistoryQuery] = useState('')
+  const [historyCategory, setHistoryCategory] = useState('')
+
+  useEffect(() => {
+    let current = true
+    setHistoryLoading(true)
+    api.get('/api/expenses?limit=100').then((result) => {
+      if (current) { setExpenses(result); setHistoryError('') }
+    }).catch((error) => {
+      if (current) setHistoryError(`Could not load expenses: ${error.message}`)
+    }).finally(() => { if (current) setHistoryLoading(false) })
+    return () => { current = false }
+  }, [budget])
+
+  const visibleExpenses = filterExpenses(expenses, { categoryId: historyCategory, query: historyQuery })
 
   const amountPaise = toPaise(form.amount)
   const amountValid = Number.isSafeInteger(amountPaise) && amountPaise > 0
@@ -224,6 +243,36 @@ export default function Expenses({ active, budget, run, onVoice, onCreateEnvelop
           {busy ? 'Saving…' : amountValid ? `Save expense · ${fmt(amountPaise)}` : 'Save expense'}
         </button>
       </form>
+
+      <section className="expense-history" aria-labelledby="expense-history-title">
+        <div className="section-heading">
+          <h2 id="expense-history-title">Recent expenses</h2>
+          <span className="muted">{expenses.length === 100 ? 'Latest 100' : `${expenses.length} entries`}</span>
+        </div>
+        <div className="expense-history-tools">
+          <label className="sr-only" htmlFor="expense-history-search">Search expenses</label>
+          <input id="expense-history-search" type="search" value={historyQuery} onChange={(event) => setHistoryQuery(event.target.value)} placeholder="Search note or date" />
+          <label className="sr-only" htmlFor="expense-history-category">Filter by envelope</label>
+          <select id="expense-history-category" value={historyCategory} onChange={(event) => setHistoryCategory(event.target.value)}>
+            <option value="">All envelopes</option>
+            {active.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
+          </select>
+        </div>
+        {historyLoading && <p className="muted" role="status">Loading expenses…</p>}
+        {historyError && <p className="field-error" role="alert">{historyError}</p>}
+        {!historyLoading && !historyError && expenses.length === 0 && <p className="muted">No expenses yet. Your saved expenses will appear here.</p>}
+        {!historyLoading && !historyError && expenses.length > 0 && visibleExpenses.length === 0 && <p className="muted">No expenses match those filters.</p>}
+        {!historyLoading && !historyError && visibleExpenses.map((expense) => (
+          <article className="expense-history-row" key={expense.id}>
+            <span className="income-icon" aria-hidden="true">−</span>
+            <div className="expense-history-copy">
+              <strong>{expense.description || expense.category_name}</strong>
+              <span>{expense.category_name} · {new Date(`${expense.expense_date}T00:00:00`).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
+            </div>
+            <strong className="expense-history-amount">−{fmt(expense.amount_paise)}</strong>
+          </article>
+        ))}
+      </section>
 
       {proposal && (
         <PlanModal

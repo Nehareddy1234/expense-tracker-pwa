@@ -104,6 +104,7 @@ export default function App() {
             <button type="button" className={`nav-add${tab === 'expenses' ? ' on' : ''}`} aria-label="Add expense" aria-current={tab === 'expenses' ? 'page' : undefined} onClick={() => setTab('expenses')}>
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
             </button>
+            <span className={`nav-add-label${tab === 'expenses' ? ' on' : ''}`} aria-hidden="true">Spend</span>
           </div>
           {NAV_ITEMS.slice(2).map(({ id, label, path }) => (
             <button key={id} type="button" className={`nav-item${tab === id ? ' on' : ''}`} aria-current={tab === id ? 'page' : undefined} onClick={() => setTab(id)}>
